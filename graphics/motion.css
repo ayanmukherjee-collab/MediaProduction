@@ -1,0 +1,89 @@
+.studio-title{min-width:0}
+#scope{display:block;width:100%;height:auto;aspect-ratio:2.6;max-height:255px;margin-top:2.6vw}
+@media(max-width:700px){.studio-title{display:flex;align-items:center;gap:6vw}#scope{flex:1;width:0;min-width:0;margin-top:0}}
+
+.kinetic{width:fit-content;max-width:100%;white-space:nowrap}
+.kinetic span{display:inline-block;transform-origin:50% 53%}
+.print{position:relative;overflow:hidden;isolation:isolate;background:#161625;border-radius:4px}
+.vanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);perspective:1050px}
+.slat{position:relative;transform-style:preserve-3d;transform:rotateY(180deg)}
+.slat>div{position:absolute;inset:0 -.6px 0 0;overflow:hidden;backface-visibility:hidden;background:#15111a}
+.slat>div+div{transform:rotateY(180deg)}
+.frame .slat img{position:absolute;top:0;max-width:none;width:700%;height:100%;border-radius:0;aspect-ratio:auto}
+.viewfinder{
+  position:absolute;inset:4%;z-index:1;opacity:.85;pointer-events:none;
+  --hair:linear-gradient(#fff,#fff);
+  background:var(--hair) left top,var(--hair) right top,var(--hair) left top,var(--hair) right top;
+  background-size:16px 1px,16px 1px,1px 16px,1px 16px;
+  background-repeat:no-repeat;
+}
+.frame figcaption{justify-content:start;gap:9px}
+.frame figcaption:before{content:'';width:7px;height:7px;border-radius:50%;background:#ff493d;box-shadow:0 0 7px #ff3434}
+#counter{margin-left:auto;font:500 13px monospace;letter-spacing:.065em}
+.listing summary,.registry summary{position:relative}
+summary:after,details[open] summary:after{
+  content:'';flex:none;width:.68em;height:.68em;
+  background:linear-gradient(currentColor,currentColor) center / 100% 1.6px no-repeat,
+             linear-gradient(currentColor,currentColor) center / 1.6px 100% no-repeat;
+}
+details[open] summary:after{background-size:100% 1.6px,1.6px 0;transform:rotate(180deg)}
+.listing summary:before,.registry summary:before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,#ff493b,transparent);transform-origin:left;transform:scaleX(0)}
+details[open] summary:before{transform:scaleX(1)}
+#music{overflow:hidden}
+#music p{display:flex;align-items:center;gap:14px}
+.levels{height:20px;display:inline-flex;align-items:center;gap:2px}
+.levels i{width:2px;background:currentColor;height:100%;transform:scaleY(var(--h))}
+.lighting{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.lighting i{
+  position:absolute;top:-21%;height:180%;width:58%;transform-origin:50% 0;
+  background:conic-gradient(from 150deg at 50% 0,transparent 11deg,rgba(255,107,87,.17) 25deg,rgba(255,213,168,.31) 31deg,transparent 48deg);
+  mask-image:linear-gradient(#000 0%,transparent 97%);
+}
+.lighting i:nth-child(1){left:-11%;transform:rotate(-19deg)}
+.lighting i:nth-child(2){left:46%;transform:rotate(17deg)}
+.lighting i:nth-child(3){left:62%;transform:rotate(35deg)}
+.contact-grid h3{display:flex;align-items:center;gap:.94em}
+.contact-grid h3:before{content:'';width:24px;height:2px;background:var(--accent);transform-origin:left}
+.contact-grid a,nav a{position:relative}
+.contact-grid a:before,nav a:before{content:'';position:absolute;inset:auto 0 0;height:1px;background:currentColor;transform-origin:right;transform:scaleX(0)}
+nav a:before{bottom:6px}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(.motion-off) summary:after{transition:transform .45s cubic-bezier(.16,1,.3,1),background-size .26s,color .19s}
+  :root:not(.motion-off) summary:before{transition:transform .5s cubic-bezier(.22,.8,.23,1)}
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+    :root:not(.motion-off) details::details-content{
+      interpolate-size:allow-keywords;
+      height:0;opacity:0;overflow:clip;
+      transition:height .34s cubic-bezier(.33,0,.16,1),opacity .2s,content-visibility .34s allow-discrete;
+    }
+    :root:not(.motion-off) details[open]::details-content{height:auto;opacity:1}
+  }
+  #music.lit .lighting i{animation:sweep-light 9s ease-in-out infinite alternate}
+  #music.lit .lighting i:nth-child(2){animation-duration:11s;animation-direction:alternate-reverse;animation-delay:-3s}
+  #music.lit .lighting i:nth-child(3){animation-duration:7s;animation-delay:-4.5s}
+  #music.lit .levels i{animation-name:meter;animation-iteration-count:infinite;animation-direction:alternate}
+  #music.lit img{animation:aperture .95s cubic-bezier(.19,1,.25,1) both}
+  .contact-grid.lit h3:before{animation:record-line .78s cubic-bezier(.23,1,.32,1) both}
+  .contact-grid.lit div:nth-child(2) h3:before{animation-delay:.1s}
+  .contact-grid.lit div:nth-child(3) h3:before{animation-delay:.2s}
+  .contact-grid a:before,nav a:before{transition:transform .29s ease}
+  .contact-grid a:is(:hover,:focus-visible):before,nav a:is(:hover,:focus-visible):before{transform:scaleX(1);transform-origin:left}
+  .contact-grid a{transition:color .2s}
+  .round:hover .arrow,.contact-link:hover .arrow,.menu-foot a:hover .arrow{animation:splice .45s cubic-bezier(.23,.8,.33,1)}
+  .round:hover .arrow.up-right,.contact-link:hover .arrow,.menu-foot a:hover .arrow{--y:-8px}
+  .back:hover .arrow{--x:-10px}
+  .menu-body a span{transform-origin:left}
+  #menu[open] .menu-body a{animation-name:edit-point;animation-duration:.5s}
+  .hero:not(.paused) .identity h1:hover{background-position:0%}
+}
+@keyframes aperture{0%{clip-path:inset(0 41%);transform:scale(1.08)}100%{clip-path:inset(0);transform:scale(1)}}
+@keyframes sweep-light{from{rotate:-14deg;opacity:.54}to{rotate:19deg;opacity:.98}}
+@keyframes meter{0%{transform:scaleY(.16)}58%{transform:scaleY(var(--h))}100%{transform:scaleY(.43)}}
+@keyframes record-line{from{transform:scaleX(0)}60%{transform:scaleX(1.18)}to{transform:scaleX(1)}}
+@keyframes splice{0%,100%{translate:0;opacity:1}45%{translate:var(--x,9px) var(--y,0);opacity:0}46%{translate:calc(-1 * var(--x,9px)) calc(-1 * var(--y,0px));opacity:0}}
+@keyframes edit-point{from{clip-path:inset(0 88% 0 0);opacity:.4}to{clip-path:inset(-6px);opacity:1}}
+.motion-off *,.motion-off *:after,.motion-off *:before{animation:none!important;transition:none!important}
+@media(max-width:390px){
+  .foot-head h2{font-size:min(18vw,69px)}
+  #music h2{font-size:min(13.1vw,51px)}
+}
