@@ -6,7 +6,7 @@ const mul = (v,s) => v.map(n => n*s);
 const norm = a => mul(a,1/(hypot(...a)||1));
 const cross = ([x,y,z],[a,b,c]) => [y*c-z*b,z*a-x*c,x*b-y*a];
 export const lens = [0,3.94,1.4];
-export function makeSet() {
+export function makeSet(scene='stage') {
   const vertices=[], indices=[];
   let seed=186;
   const random=()=> (seed=seed*16807%2147483647)/2147483647;
@@ -130,6 +130,37 @@ export function makeSet() {
     }
     for(let dx of [-1,1]) for(let dy of [-1,1])
       box(dx*(w*.5-.092*u),dy*(h*.5-.129*u),.022*u,.045*u,.045*u,.012*u,.022*u,.004*u,iron,2);
+  }
+  if(scene==='receiver'){
+    // Same tube and control deck as the main stage. The freestanding unit has
+    // its own cooling slots, case hardware, feet and folded carrying handle.
+    monitor(0,.06,0,4,3.2,0,20,iron);
+    for(const side of [-1,1]){
+      for(const end of [-1,1]){
+        body(side*1.51,-1.58,end*.74,.46,.16,.4,.046,.03,rubber);
+      }
+      body(side*.89,1.537,-.07,.32,.095,.47,.04,.02,black);
+      body(side*.89,1.6,-.07,.18,.17,.27,.05,.022,iron);
+      body(side*1.94,-.54,-.43,.035,.82,1.05,.015,.009,dark);
+      for(let i=0;i<18;i++){
+        body(side*1.96,-.54,-.9+i*.055,.014,.72,.033,.006,.005,rubber,1);
+      }
+      for(let i=0;i<16;i++){
+        body(side*(.61+i*.067),1.51,-.68,.044,.012,.76,.005,.003,rubber,1);
+      }
+      for(let i=0;i<6;i++){
+        body(side*1.94,.77,-1.1+i*.105,.032,.054,.06,.015,.005,black,2);
+      }
+    }
+    body(0,1.686,-.07,1.94,.115,.29,.052,.025,black);
+    body(0,1.749,-.07,1.34,.024,.22,.01,.009,iron);
+    // Recessed channel badge, with a different key lit for each source.
+    body(-1.148,-1.395,1.292,.355,.135,.038,.018,.011,rubber);
+    body(-1.148,-1.395,1.313,.302,.107,.018,.014,.005,[1,1,1,4]);
+    for(let i=0;i<5;i++){
+      body(-.54+i*.121,-1.395,1.306,.084,.042,.02,.007,.004,[i,0,0,5],1);
+    }
+    return {data:new Float32Array(vertices),faces:new Uint32Array(indices)};
   }
   // The hero stack. The plinth is made up of two different broadcast monitors.
   monitor(-1.45,0,.05,2.84,2.46,-.25,1,iron);

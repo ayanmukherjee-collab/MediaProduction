@@ -29,16 +29,15 @@ new IntersectionObserver(([e])=>{
   hero.classList.toggle('offscreen',!state.visible);
   state.refresh?.();
 }).observe(hero);
-function changeChannel(by) {
-  state.channel=(state.channel+3+by)%3;
+const scenes=[...document.querySelectorAll('.scenes button')];
+function chooseScene(index) {
+  if(state.channel===index)return;
+  state.channel=index;
   state.refresh?.();
-  $('#channel').textContent='0'+(state.channel+1);
-  hero.classList.remove('retune');
-  if(!state.paused)requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('retune')));
+  scenes.forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
   $('.backdrop').style.filter=['','hue-rotate(40deg)','hue-rotate(-38deg)'][state.channel];
 }
-$('.next').onclick=()=>changeChannel(1);
-$('.back').onclick=()=>changeChannel(-1);
+scenes.forEach((button,index)=>button.onclick=()=>chooseScene(index));
 let ready;
 function init(){
   try{
@@ -53,15 +52,68 @@ import('./graphics/motion.js').then(({createMotion})=>{
   effects=createMotion(state);
 }).catch(console.error);
 
-const services=[...document.querySelectorAll('.listing details')];
-services.forEach((item,index)=>item.addEventListener('toggle',()=>{
-  if(!item.open)return;
-  if(effects)effects.changePicture(item.dataset.pic,index);
-  else {
-    $('#feature').src='media/'+item.dataset.pic+'.webp';
-    $('#counter').textContent='0'+(index+1)+' / 05';
+// The service selector and the hero use independent channel banks.
+const serviceSection=$('#services');
+const services=[...serviceSection.querySelectorAll('details')];
+const receiver=$('.receiver');
+let serviceIndex=0,monitor;
+const picture=$('#feature');
+// Load this renderer separately so the opening can start immediately.
+new IntersectionObserver(([entry],observer)=>{
+  if(!entry.isIntersecting)return;
+  observer.disconnect();
+  import('./graphics/receiver.js').then(({mountReceiver})=>{
+    monitor=mountReceiver($('#service-monitor'),picture,state);
+    monitor?.tune(serviceIndex);
+  }).catch(console.error);
+},{rootMargin:'280px'}).observe(receiver);
+function tuneService(index,announce=false){
+  serviceIndex=(index+services.length)%services.length;
+  const current=services[serviceIndex];
+  services.forEach(item=>{
+    const selected=item===current;
+    item.open=selected;
+    item.querySelector('summary').setAttribute('aria-disabled',String(selected));
+  });
+  serviceSection.dataset.feed=serviceIndex+1;
+  if(announce){
+    const title=current.querySelector('summary').innerText;
+    $('.service-announcement').textContent=title+' — '+current.querySelector('p').textContent;
   }
-}));
+  const src='media/'+current.dataset.pic+'.webp';
+  if(picture.getAttribute('src')!==src){
+    picture.src=src;
+    monitor?.tune(serviceIndex);
+  }
+}
+services.forEach((item,index)=>{
+  const label=item.querySelector('summary');
+  label.addEventListener('click',event=>{
+    event.preventDefault();
+    if(serviceIndex!==index)tuneService(index);
+  });
+  label.addEventListener('keydown',event=>{
+    const keys={ArrowUp:index-1,ArrowDown:index+1,Home:0,End:services.length-1};
+    if(!(event.key in keys)||event.metaKey||event.ctrlKey||event.altKey)return;
+    event.preventDefault();
+    const next=(keys[event.key]+services.length)%services.length;
+    services[next].querySelector('summary').focus();
+  });
+});
+tuneService(0);
+// Only a deliberate horizontal gesture on the picture changes the input.
+let swipe;
+receiver.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.pointerType==='mouse')return;
+  swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+receiver.addEventListener('pointercancel',()=>swipe=null);
+receiver.addEventListener('pointerup',e=>{
+  if(swipe?.id!==e.pointerId)return;
+  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+  swipe=null;
+  if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.6)tuneService(serviceIndex-Math.sign(dx),true);
+});
 const menu=$('#menu');
 $('.menu').onclick=()=>{
   state.menu=true;hero.classList.add('in-menu');

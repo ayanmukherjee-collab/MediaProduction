@@ -4,22 +4,6 @@
 
 .kinetic{width:fit-content;max-width:100%;white-space:nowrap}
 .kinetic span{display:inline-block;transform-origin:50% 53%}
-.print{position:relative;overflow:hidden;isolation:isolate;background:#161625;border-radius:4px}
-.vanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);perspective:1050px}
-.slat{position:relative;transform-style:preserve-3d;transform:rotateY(180deg)}
-.slat>div{position:absolute;inset:0 -.6px 0 0;overflow:hidden;backface-visibility:hidden;background:#15111a}
-.slat>div+div{transform:rotateY(180deg)}
-.frame .slat img{position:absolute;top:0;max-width:none;width:700%;height:100%;border-radius:0;aspect-ratio:auto}
-.viewfinder{
-  position:absolute;inset:4%;z-index:1;opacity:.85;pointer-events:none;
-  --hair:linear-gradient(#fff,#fff);
-  background:var(--hair) left top,var(--hair) right top,var(--hair) left top,var(--hair) right top;
-  background-size:16px 1px,16px 1px,1px 16px,1px 16px;
-  background-repeat:no-repeat;
-}
-.frame figcaption{justify-content:start;gap:9px}
-.frame figcaption:before{content:'';width:7px;height:7px;border-radius:50%;background:#ff493d;box-shadow:0 0 7px #ff3434}
-#counter{margin-left:auto;font:500 13px monospace;letter-spacing:.065em}
 .listing summary,.registry summary{position:relative}
 summary:after,details[open] summary:after{
   content:'';flex:none;width:.68em;height:.68em;
@@ -71,10 +55,8 @@ nav a:before{bottom:6px}
   .contact-grid a{transition:color .2s}
   .round:hover .arrow,.contact-link:hover .arrow,.menu-foot a:hover .arrow{animation:splice .45s cubic-bezier(.23,.8,.33,1)}
   .round:hover .arrow.up-right,.contact-link:hover .arrow,.menu-foot a:hover .arrow{--y:-8px}
-  .back:hover .arrow{--x:-10px}
   .menu-body a span{transform-origin:left}
   #menu[open] .menu-body a{animation-name:edit-point;animation-duration:.5s}
-  .hero:not(.paused) .identity h1:hover{background-position:0%}
 }
 @keyframes aperture{0%{clip-path:inset(0 41%);transform:scale(1.08)}100%{clip-path:inset(0);transform:scale(1)}}
 @keyframes sweep-light{from{rotate:-14deg;opacity:.54}to{rotate:19deg;opacity:.98}}

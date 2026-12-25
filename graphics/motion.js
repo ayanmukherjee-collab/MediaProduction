@@ -74,69 +74,20 @@ export function createMotion(state){
         {clipPath:'inset(-3% 85% -3% 0)',opacity:.42},
         {clipPath:'inset(-3%)',opacity:1}
       ],680);
-      if(target.matches('.frame'))focus();
     }
   },{threshold:.09});
-  for(const el of [...titles,...list('.frame,.listing,#music,.intro,#scope,.contact-grid')])watch.observe(el);
-
-  // A photo is printed across the front and back faces of seven rotating vanes.
-  const frame=$('.print'),image=$('#feature'),counter=$('#counter');
-  let revision=0,vanes;
-  function clear(){
-    vanes?.remove();vanes=null;
-    image.style.visibility='';
-  }
-  function focus(){
-    animate($('.viewfinder'),[{transform:'scale(.74)',opacity:0},{transform:'scale(1.028)',opacity:1,offset:.7},{transform:'scale(1)'}],670);
-    animate(counter,[{color:'#ff493b',transform:'scale(1.15)'},{transform:'scale(1)'}],540);
-  }
-  async function changePicture(id,index){
-    const ticket=++revision;
-    const incoming=new Image();
-    incoming.src='media/'+id+'.webp';
-    try{await incoming.decode()}catch{return}
-    if(ticket!==revision)return;
-    const before=image.src;
-    if(before===incoming.src)return;
-    clear();
-    image.src=incoming.src;
-    counter.textContent='0'+(index+1)+' / 05';
-    if(still()||!frame.parentNode.classList.contains('lit'))return;
-    focus();
-    const layer=document.createElement('div');
-    layer.className='vanes';layer.setAttribute('aria-hidden','true');
-    const flips=[];
-    for(let i=0;i<7;i++){
-      const slat=document.createElement('div');
-      slat.className='slat';
-      for(let url of [before,incoming.src]){
-        const side=document.createElement('div');
-        const pic=new Image();pic.src=url;pic.alt='';
-        pic.style.left=(-100*i)+'%';
-        side.append(pic);slat.append(side);
-      }
-      layer.append(slat);
-      flips.push(animate(slat,[
-        {transform:'rotateY(0deg)'},
-        {transform:'rotateY(180deg)'}
-      ],495,Math.abs(i-3)*39).finished);
-    }
-    vanes=layer;frame.append(layer);image.style.visibility='hidden';
-    await Promise.allSettled(flips);
-    if(vanes===layer)clear();
-  }
+  for(const el of [...titles,...list('#music,.intro,#scope,.contact-grid')])watch.observe(el);
 
   function setPaused(off){
     const pause=off||reduced.matches;
     document.documentElement.classList.toggle('motion-off',pause);
     if(pause){
       for(const anim of active)anim.cancel();
-      clear();
     }
     signal.update();
   }
   setPaused(state.paused);
-  return {changePicture,setPaused,reelTitle(el){
+  return {setPaused,reelTitle(el){
     animate(el,[{clipPath:'inset(47% 0)',letterSpacing:'.08em'},{clipPath:'inset(-5% 0)',letterSpacing:'-.028em'}],475);
   }};
 }

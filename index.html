@@ -11,6 +11,7 @@
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="graphics/motion.css">
+  <link rel="stylesheet" href="graphics/services.css">
   <script type="module" src="site.js"></script>
 </head>
 <body>
@@ -50,48 +51,63 @@
         </button>
       </div>
       <div class="tools">
-        <a class="scroll small" href="#services"><span class="arrow down"></span>Scroll to explore</a>
-        <div class="channels" role="group" aria-label="Studio channels">
+        <a class="scroll small" href="#services" aria-label="Scroll to explore"><span class="arrow down"></span><span>Explore</span></a>
+        <div class="studio-switch">
+          <div class="scenes" role="group" aria-label="Select studio scene">
+            <button aria-pressed="true" aria-label="Music scene">Music</button>
+            <button aria-pressed="false" aria-label="Dance scene">Dance</button>
+            <button aria-pressed="false" aria-label="Live scene">Live</button>
+          </div>
           <button id="motion" class="motion" aria-label="Pause motion"><i></i></button>
-          <span class="indicator" aria-live="polite">CH. <b id="channel">01</b></span>
-          <button class="round back" aria-label="Previous channel"><span class="arrow"></span></button>
-          <button class="round next" aria-label="Next channel"><span class="arrow"></span></button>
         </div>
       </div>
     </section>
-    <section id="services" class="block">
-      <h2 class="kinetic">Services</h2>
+    <section id="services" class="block" aria-labelledby="services-title" data-feed="1">
       <div class="directory">
-        <figure class="frame">
-          <div class="print">
-            <img loading="lazy" decoding="async" id="feature" src="media/14.webp" width="960" height="960" alt="">
-          </div>
-          <div class="viewfinder" aria-hidden="true"></div>
-          <figcaption class="small">MCPODIA <span id="counter">01 / 05</span></figcaption>
-        </figure>
+        <h2 id="services-title" class="kinetic">Services</h2>
+        <div class="receiver" aria-hidden="true">
+          <canvas id="service-monitor"></canvas>
+          <img loading="lazy" decoding="async" id="feature" src="media/44.webp" width="840" height="631" alt="">
+        </div>
         <div class="listing">
-          <details open name="service" data-pic="14">
+          <details open name="service" data-pic="44">
             <summary>Entertainment &amp; production</summary>
-            <p>From the first treatment to the final cut, we plan shoots, bring crews together and produce music videos, performances and promotional films.</p>
+            <div class="service-detail">
+              <p>Bring us a track, a script or a live show. We plan the shoot, assemble the crew and edit the final film.</p>
+              <a href="#contact">Plan a shoot <span class="arrow up-right"></span></a>
+            </div>
           </details>
           <details name="service" data-pic="29">
             <summary>Artist &amp; band management</summary>
-            <p>Find the right act for your audience. We coordinate bookings, fees, travel, sound checks and stage times with artists and bands.</p>
+            <div class="service-detail">
+              <p>Book a solo artist or a full band. We handle fees, travel, sound checks and stage times with the performers.</p>
+              <a href="#contact">Book an artist <span class="arrow up-right"></span></a>
+            </div>
           </details>
           <details name="service" data-pic="24">
             <summary>Events &amp; catering</summary>
-            <p>We put the venue, stage, guest list and menu on one schedule, from the welcome drinks to the last set.</p>
+            <div class="service-detail">
+              <p>Tell us your date, guest count and budget. We coordinate the venue, stage, menu and table service.</p>
+              <a href="#contact">Plan an event <span class="arrow up-right"></span></a>
+            </div>
           </details>
           <details name="service" data-pic="34">
             <summary>Influencer management</summary>
-            <p>We match brands with creators, agree on a brief, coordinate content approvals and plan when each post goes live.</p>
+            <div class="service-detail">
+              <p>Reach your audience through creators they follow. We match the talent to your brief and manage approvals and posting dates.</p>
+              <a href="#contact">Start a campaign <span class="arrow up-right"></span></a>
+            </div>
           </details>
           <details name="service" data-pic="28">
             <summary>PR &amp; media management</summary>
-            <p>For a release or event, we prepare the press kit, pitch the story, coordinate interviews and track coverage.</p>
+            <div class="service-detail">
+              <p>Launching a release or announcing a show? We prepare press kits, pitch the story, arrange interviews and track coverage.</p>
+              <a href="#contact">Discuss publicity <span class="arrow up-right"></span></a>
+            </div>
           </details>
         </div>
       </div>
+      <span class="service-announcement" role="status"></span>
     </section>
     <section id="music" class="block">
       <img src="media/12.webp" loading="lazy" decoding="async" width="1400" height="933" alt="Dancers silhouetted against a red stage curtain">

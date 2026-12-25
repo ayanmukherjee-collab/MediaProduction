@@ -1,0 +1,141 @@
+/* Services is a single broadcast monitor with five selectable inputs. */
+#services {
+  --glow: 73 93 255;
+  --ease: cubic-bezier(.2,.78,.18,1);
+  background:linear-gradient(180deg,#070710 0%,#0a0a13 45%,#08080e);
+  position:relative;
+  isolation:isolate;
+  overflow:clip;
+  padding-block:clamp(60px,6.4vw,134px) clamp(68px,8vw,166px);
+}
+#services[data-feed="2"]{--glow:232 51 76}
+#services[data-feed="3"]{--glow:245 147 66}
+#services[data-feed="4"]{--glow:238 73 172}
+#services[data-feed="5"]{--glow:136 76 233}
+.service-announcement{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#services .directory{
+  display:grid;
+  grid-template-columns:minmax(0, .96fr) minmax(0, 1.04fr);
+  grid-template-areas:"heading menu" "screen menu";
+  grid-template-rows:auto 1fr;
+  column-gap:5.5vw;
+  row-gap:1.2vw;
+  margin:0;
+  align-items:center;
+}
+#services-title{grid-area:heading;align-self:end;letter-spacing:-.018em;font-size:clamp(64px,8.65vw,190px)}
+.receiver{
+  grid-area:screen;
+  width:106%;
+  margin-left:-5.7%;
+  position:relative;
+  aspect-ratio:1.16;
+  touch-action:pan-y pinch-zoom;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.receiver:before,.receiver:after{
+  content:'';
+  pointer-events:none;
+  z-index:-1;
+  position:absolute;
+}
+.receiver:before{
+  inset:-28% -33% -17% -39%;
+  background-color:rgb(var(--glow) / .34);
+  transition:background-color .65s ease;
+  mask-image:radial-gradient(ellipse,#000 3%,#0008 34%,transparent 68%);
+}
+.receiver:after{
+  inset:77% -8% -4%;
+  background:radial-gradient(ellipse,#030207 30%,transparent 67%);
+}
+#service-monitor,#feature{
+  display:block;
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+  pointer-events:none;
+}
+#feature{object-fit:cover;border-radius:5px}
+#service-monitor.ready+#feature{visibility:hidden}
+
+/* Channel list and its active programme. */
+.listing{grid-area:menu;min-width:0}
+.listing details{border-color:#b5b6d146}
+.listing summary{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:0;
+  font:400 clamp(23px,2.77vw,59px)/1.14 Anton,Impact,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:-.009em;
+  color:#aaaabb;
+  padding-block:.66em;
+  transition:color .26s;
+}
+.listing summary:after,.listing details[open] summary:after{
+  width:.54em;height:.54em;margin-left:12px;
+}
+.listing details[open] summary{cursor:default}
+/* The preview and the selected service share one restrained audio mark. */
+.scenes button[aria-pressed=true]:before,.listing details[open] summary:after{
+  content:'';
+  --bar:linear-gradient(#ff645c,#ff493a);
+  width:var(--meter,19px);height:calc(var(--meter,19px) + 1px);
+  background:var(--bar) left center,var(--bar) 25% center,var(--bar) 50% center,var(--bar) 75% center,var(--bar) right center;
+  background-size:2px 31%,2px 72%,2px 100%,2px 54%,2px 38%;
+  background-repeat:no-repeat;
+  opacity:1;transform:none;
+}
+.listing details[open] summary:after{width:clamp(19px,1.7vw,30px);height:clamp(18px,1.7vw,28px)}
+@media(prefers-reduced-motion:no-preference){
+  .hero:not(.offscreen,.paused) .scenes button[aria-pressed=true]:before,.listing details[open] summary:after{
+    animation:console-meter 1.55s ease-in-out 2 alternate;
+  }
+}
+@keyframes console-meter{
+  24%{background-size:2px 50%,2px 100%,2px 41%,2px 89%,2px 40%}
+  57%{background-size:2px 38%,2px 60%,2px 91%,2px 32%,2px 59%}
+  83%{background-size:2px 65%,2px 50%,2px 32%,2px 78%,2px 28%}
+}
+.listing summary:hover,.listing summary:focus-visible,.listing details[open] summary{color:var(--paper)}
+.listing details[open] summary:before{background:linear-gradient(90deg,#ff584d,#ff584d70 62%,transparent)}
+.service-detail{padding:0 2vw clamp(20px,1.92vw,42px) 0}
+.service-detail p{
+  max-width:46ch;
+  font-size:clamp(15px,1.18vw,24px);
+  line-height:1.56;
+  padding:0;
+  color:#c7c7d1;
+}
+.service-detail a{
+  display:inline-flex;min-height:42px;gap:10px;
+  margin:clamp(6px,.72vw,18px) 0 -7px;
+  font-size:clamp(14px,1.07vw,21px);font-weight:700;
+  color:#ff7368;
+  transition:color .2s;
+}
+.service-detail a:hover{color:var(--paper)}
+.service-detail .arrow{transition:translate .3s var(--ease)}
+.service-detail a:hover .arrow{translate:3px -3px}
+@media(max-width:1000px){
+  #services .directory{column-gap:5vw;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr)}
+  .listing summary{font-size:clamp(21px,2.62vw,28px)}
+}
+@media(max-width:760px){
+  #services{padding-block:48px 56px}
+  #services .directory{grid-template-columns:100%;grid-template-areas:"heading" "screen" "menu";grid-template-rows:auto;gap:14px}
+  #services-title{font-size:clamp(54px,15vw,86px)}
+  .receiver{width:min(100%,415px);margin:auto}
+  .listing summary{font-size:clamp(20px,5.67vw,31px);padding-block:.8em}
+  .service-detail{padding:0 0 22px}
+  .service-detail p{max-width:51ch;font-size:15px}
+  .listing summary:after,.listing details[open] summary:after{margin-left:8px}
+}
+@media(max-width:360px){
+  .listing summary{font-size:18.5px}
+  .listing details[open] summary:after{width:16px;height:16px}
+}
