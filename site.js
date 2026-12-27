@@ -63,7 +63,7 @@ new IntersectionObserver(([entry],observer)=>{
   if(!entry.isIntersecting)return;
   observer.disconnect();
   import('./graphics/receiver.js').then(({mountReceiver})=>{
-    monitor=mountReceiver($('#service-monitor'),picture,state);
+    monitor=mountReceiver($('#service-monitor'),picture,state,$('.mark img'));
     monitor?.tune(serviceIndex);
   }).catch(console.error);
 },{rootMargin:'280px'}).observe(receiver);

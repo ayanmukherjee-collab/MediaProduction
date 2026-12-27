@@ -132,9 +132,8 @@ export function makeSet(scene='stage') {
       box(dx*(w*.5-.092*u),dy*(h*.5-.129*u),.022*u,.045*u,.045*u,.012*u,.022*u,.004*u,iron,2);
   }
   if(scene==='receiver'){
-    // Same tube and control deck as the main stage. The freestanding unit has
-    // its own cooling slots, case hardware, feet and folded carrying handle.
-    monitor(0,.06,0,4,3.2,0,20,iron);
+    // A production monitor on a road case at the side of the stage.
+    monitor(0,.06,0,4,3.2,0,20,black);
     for(const side of [-1,1]){
       for(const end of [-1,1]){
         body(side*1.51,-1.58,end*.74,.46,.16,.4,.046,.03,rubber);
@@ -160,6 +159,54 @@ export function makeSet(scene='stage') {
     for(let i=0;i<5;i++){
       body(-.54+i*.121,-1.395,1.306,.084,.042,.02,.007,.004,[i,0,0,5],1);
     }
+
+    // The lid, extrusions and corner covers share the same datum as the feet.
+    origin=[0,0,0];
+    yaw=-.065;
+    const ply=[.065,.064,.08,6], alloy=[.32,.318,.34,7];
+    body(0,-1.52,0,5.72,3.04,3.94,.075,.052,ply);
+    for(const [y,h] of [[-.064,.12],[-.564,.082],[-.674,.08],[-2.97,.13]]){
+      body(0,y,0,5.81,h,4.02,.022,.018,alloy,2);
+    }
+    for(const s of [-1,1]){
+      body(s*2.81,-1.55,0,.14,2.96,4,.023,.017,alloy,2);
+      for(const y of [-.194,-2.84]){
+        body(s*2.74,y,1.996,.38,.42,.066,.068,.023,alloy);
+        body(s*2.88,y,1.85,.07,.42,.36,.03,.016,alloy);
+        body(s*2.855,y> -1?-.074:-2.97,1.96,.24,.24,.24,.12,.115,silver,5);
+      }
+      // Recessed butterfly latches on each side of the lid seam.
+      const x=s*1.92;
+      body(x,-.706,2.01,.67,1,.091,.064,.019,alloy);
+      body(x,-.706,2.06,.553,.861,.024,.049,.011,dark);
+      body(x,-.678,2.08,.31,.68,.058,.027,.012,iron);
+      body(x,-.73,2.125,.121,.46,.109,.043,.02,silver);
+      body(x,-.866,2.18,.376,.136,.055,.037,.016,alloy);
+      for(const dx of [-.278,.278])for(const y of [-.273,-1.14]){
+        body(x+dx,y,2.07,.052,.052,.032,.025,.015,silver,2);
+      }
+      for(let i=0;i<7;i++){
+        body(s*(.16+.404*i),-.06,2.014,.038,.038,.024,.018,.01,iron,2);
+      }
+      // Side handles and a hanging pair of signal leads.
+      origin=[s*2.89,-1.51,0];
+      yaw=s*PI/2-.065;
+      body(0,0,0,1.46,.86,.11,.109,.034,iron);
+      body(0,0,.059,1.29,.69,.05,.078,.017,rubber);
+      pipe([[-.54,.15,.12],[.54,.15,.12]],.082,black,10);
+      origin=[0,0,0];yaw=-.065;
+      for(let j=0;j<2;j++){
+        const z=.92-j*.32;
+        wire([[s*1.49,.55,-1.56],[s*2.14,.133,-1.37],[s*(2.28+j*.17),.052,z-.66],
+          [s*2.83,.05,z],[s*3.06,-.21,z+.14],[s*(3.09+j*.11),-1.65,z+.28],
+          [s*(3.41+j*.21),-2.76,z+.61],[s*6,-3,z+.97]],.041+j*.008,[.052,.051,.061,8]);
+      }
+    }
+    // Stencil on the front of the case.
+    body(0,-1.626,1.978,1.76,.96,.012,.012,.004,[1,1,1,9]);
+    // Out-of-focus concert light beyond the set.
+    const back=[0,0,0,11];
+    quad(...[[-54,-36],[54,-36],[54,36],[-54,36]].map(([x,y])=>point([x,y,-13],[0,0,1],back)));
     return {data:new Float32Array(vertices),faces:new Uint32Array(indices)};
   }
   // The hero stack. The plinth is made up of two different broadcast monitors.
