@@ -25,7 +25,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .bar{min-height:clamp(88px,12.4vh,144px);font-size:15px;font-weight:700;letter-spacing:-.02em}
 .mark{display:flex;align-items:center;height:48px}
 .mark img{display:block;width:clamp(108px,11.5vw,144px);height:auto}
-nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(27px,3.2vw,68px);white-space:nowrap}
+.bar nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(27px,3.2vw,68px);white-space:nowrap}
 nav a{transition:color .16s;padding:12px 0}
 nav a:hover{color:#ff786d}
 .contact-link,.round{border:1px solid #fff6;justify-content:center;border-radius:99px;transition:background .25s,color .25s}
@@ -156,7 +156,7 @@ details p,#studio p:not(.intro),dl{max-width:55ch;font-size:clamp(16px,1.22vw,22
 .registry summary{font-size:clamp(17px,1.4vw,24px);padding:1.2em 0;letter-spacing:-.018em}
 dl{display:grid;grid-template-columns:auto 1fr;gap:12px 26px;font-size:clamp(14px,1.08vw,20px);overflow-wrap:anywhere}
 dd{color:var(--paper)}
-footer.block{padding-bottom:30px;background:#101018}
+#contact{padding-bottom:30px;background:#101018}
 .foot-head h2{font-size:clamp(75px,15vw,320px)}
 .foot-head .round{width:clamp(48px,6vw,110px);height:auto;aspect-ratio:1;transform:rotate(-90deg)}
 .foot-head .arrow{--size:clamp(20px,3vw,64px)}
@@ -165,7 +165,12 @@ footer.block{padding-bottom:30px;background:#101018}
 .contact-grid h3{color:#a7a6b0;margin-bottom:15px}
 .contact-grid a:hover{color:#ff746d}
 address{font-style:normal}
-footer small{display:block;border-top:1px solid #fff3;padding-top:24px;color:#aaa9b2}
+.site-footer{border-top:1px solid #fff3;padding:clamp(30px,4vw,64px) var(--gutter) 24px;background:var(--ink)}
+.footer-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 36px}
+.site-footer .mark{height:auto}
+.site-footer nav{flex-wrap:wrap;gap:0 clamp(18px,3.6vw,56px);font-size:14px;font-weight:700}
+.site-footer nav a{display:flex;align-items:center;min-height:44px;white-space:nowrap}
+.site-footer small{display:block;border-top:1px solid #fff3;margin-top:clamp(20px,2.5vw,36px);padding-top:20px;color:#aaa9b2}
 dialog{width:100%;height:100%;max-width:none;max-height:none;inset:0;padding:0;border:none;color:inherit;background:var(--ink);margin:0}
 dialog::backdrop{background:transparent}
 html:has(dialog[open]){overflow:hidden}
@@ -257,3 +262,6 @@ html:has(dialog[open]){overflow:hidden}
  .menu-body a{min-height:62px}.menu-foot{padding:10px 0}
 }
 @media(max-width:369px){h1{font-size:24vw}.identity p{font-size:3.45vw}}
+@media(max-width:360px){
+  .site-footer nav{display:grid;width:100%;grid-template-columns:1fr 1fr}
+}

@@ -42,7 +42,7 @@ export function createMotion(state){
     });
   }
   function project(title){
-    const end=title.closest('footer');
+    const end=title.closest('#contact');
     Array.from(title.children).forEach((glyph,i)=>{
       const direction=i%2?-1:1;
       animate(glyph,end?[
