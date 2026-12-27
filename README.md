@@ -5,7 +5,7 @@ This is a local static preview. No build step, software installation, external s
 ## Before a public release
 
 - Add the three confirmed addresses to `links` in `site.js`. The video, MCP Odia on YouTube and Manoj Creative Productions on Instagram currently have no outgoing links.
-- The M and play symbol is an original proposal. The monitor artwork, photography, silent 18-second concept reel and draft service descriptions are illustrative. Replace with approved branding, client shots and a final showreel when available.
+- The photography, silent 18-second concept reel and draft service descriptions are illustrative. Replace with client shots and a final showreel when available.
 - The company details are reproduced from the provided client notes. The company information is expandable in Studio.
 
 ## Implementation
@@ -28,4 +28,3 @@ Anton and Manrope are served from the fonts directory. Both include their SIL Op
 - [24.webp](https://images.unsplash.com/photo-1528605248644-14dd04022da1)
 - [34.webp](https://images.unsplash.com/photo-1484755560615-a4c64e778a6c)
 - [28.webp](https://images.unsplash.com/photo-1478737270239-2f02b77fc618)
-- [14.webp](https://images.unsplash.com/photo-1485846234645-a62644f84728)

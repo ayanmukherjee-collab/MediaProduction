@@ -88,26 +88,30 @@ export function createStage(canvas, state) {
     bind(photos,1,array);
     gl.texSubImage3D(array,0,0,0,index,width,height,1,gl.RGBA,gl.UNSIGNED_BYTE,temp);
   }
-  // Graphic slates and manufacturer plates printed directly on the set.
-  function slates(){
+  // Equipment plates are separate from the logo slate broadcast on the TVs.
+  art.fillStyle='#080808';art.fillRect(0,0,width,height);
+  art.fillStyle='white';art.textAlign='center';art.font='bold 168px Arial';
+  art.save();art.scale(1,2.8);art.fillText('MCP',384,165);art.restore();
+  upload(9);
+
+  const logo=new Image();
+  logo.src=new URL('../mcp-odia-white.png',import.meta.url).href;
+  const slate=logo.decode().catch(()=>{}).then(()=>{
     art.fillStyle='#080808';art.fillRect(0,0,width,height);
-    art.fillStyle='white';
-    art.save();art.translate(136,151);art.scale(5.15,5.15);
-    art.fill(new Path2D('M0 52 14 0H33L38 22 55 0H73L59 52H41L47 29 31 50 26 29 20 52ZM68 49 80 4 96 26Z'));
-    art.restore(); upload(8);
-    art.fillStyle='#080808';art.fillRect(0,0,width,height);
-    art.fillStyle='white';art.textAlign='center';art.font='bold 168px Arial';
-    art.save();art.scale(1,2.8);art.fillText('MCP',384,165);art.restore();
-    upload(9);
-  }
-  slates();
-  const ready=Promise.all([5,12,44,29,3,18,30].map(async(id,i)=>{
+    if(logo.naturalWidth){
+      const logoWidth=620,logoHeight=logoWidth*logo.naturalHeight/logo.naturalWidth;
+      art.drawImage(logo,(width-logoWidth)/2,(height-logoHeight)/2,logoWidth,logoHeight);
+    }
+    upload(8);
+  });
+  const pictures=[5,12,44,29,3,18,30].map(async(id,i)=>{
     const img=new Image();img.src='media/'+id+'.webp';
     try{await img.decode()}catch{return}
     const scale=Math.max(width/img.width,height/img.height)*(i===0?1.09:1);
     art.drawImage(img,(width-img.width*scale)*.5,(height-img.height*scale)*(i===0?.94:.5),img.width*scale,img.height*scale);
     upload(i);
-  })).then(()=>{
+  });
+  const ready=Promise.all([slate,...pictures]).then(()=>{
     bind(photos,1,array);gl.generateMipmap(array);loaded=1;dirty=true;
   });
   let surfaces=[],scene,reflection,glowA,glowB;

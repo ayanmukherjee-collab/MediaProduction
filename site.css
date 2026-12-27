@@ -24,7 +24,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .bar,.tools{position:relative;justify-content:space-between}
 .bar{min-height:clamp(88px,12.4vh,144px);font-size:15px;font-weight:700;letter-spacing:-.02em}
 .mark{display:flex;align-items:center;height:48px}
-.mark img{display:block;width:clamp(54px,4.55vw,86px);height:auto}
+.mark img{display:block;width:clamp(108px,11.5vw,144px);height:auto}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(27px,3.2vw,68px);white-space:nowrap}
 nav a{transition:color .16s;padding:12px 0}
 nav a:hover{color:#ff786d}
@@ -83,7 +83,7 @@ h1{margin-left:-.025em;font-size:min(14.1vw,25vh);color:var(--paper)}
   .menu{display:flex;gap:6px;flex-direction:column;width:44px;height:44px;justify-content:center;margin-right:-8px;margin-left:12px}
   .menu i{width:24px;height:1.6px;background:white}
   .contact-link{margin-left:auto;padding:10px 15px;font-size:13px;gap:10px}
-  .mark img{width:49px}
+  .mark img{width:clamp(96px,25vw,116px)}
   .tools{padding-bottom:19px}
   .small{font-size:10px;letter-spacing:.1em}
   .round,.motion{width:40px;height:40px}
@@ -103,6 +103,7 @@ h1{margin-left:-.025em;font-size:min(14.1vw,25vh);color:var(--paper)}
 }
 @media(max-height:520px) and (orientation:landscape){
  .hero{min-height:350px}.bar{min-height:64px}.tools{padding-bottom:10px}
+ .mark img{max-width:104px}
  .play{margin-top:18px}h1{font-size:22vh}
 }
 @media(prefers-reduced-motion:reduce){

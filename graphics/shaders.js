@@ -60,7 +60,7 @@ vec3 screen(int id,vec3 n,vec3 view) {
   float l=dot(src,vec3(.3,.58,.12));
   vec3 c;
   if(id==4 || id==6) {
-    c=texture(frames,vec3(p,8.)).rgb*(id==4?keyLight*1.44:fillLight);
+    c=texture(frames,vec3(p,8.)).rgb*.92;
   } else if(id==9) {
     float f=sin(13.*p.x+sin(phase*4.))*cos(p.x*44.+t*4.)*.105+sin(28.*p.x-phase*2.)*.08;
     c=fillLight*(.028+.91*exp(-abs(p.y-.5-f)*51.));
